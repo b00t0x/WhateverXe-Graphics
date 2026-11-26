@@ -87,6 +87,18 @@ the exact predecessor executable and allocation and teardown instructions before
 changing code. The Mod signature seals the updated executable with the existing
 bundle resources and the original signed companion binaries.
 
+The Metal sampler surface generator sets the Gen12 Depth Stencil Resource
+attribute from the backing texture's native allocation flags. Format views
+follow their retained backing texture, so the sampled format preserves the
+allocation's depth/stencil layout. Color allocations keep the native surface
+state. This supports reading the stencil plane through the
+[X32_Stencil8 view](https://developer.apple.com/documentation/metal/mtlpixelformat/x32_stencil8).
+Stencil views use the native stencil plane's array stride, preserving its
+layout when the parent depth plane has a different stride. The correction
+preserves row pitch, tiling, auxiliary mode and resource lifetime. Exact input and instruction guards protect the donor adaptation.
+`depth_stencil_surface` in `payload-provenance.json` records the generator source
+hashes, predecessor hashes, code ranges and final signed executable hashes.
+
 The VA bundles for Big Sur through Tahoe include the video conversion shader
 repair for [WhateverXe #60](https://github.com/b00t0x/WhateverXe/issues/60).
 The TGLVA companion checks the donor shader table and native loader contract,
