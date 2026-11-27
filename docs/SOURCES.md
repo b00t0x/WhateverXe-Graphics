@@ -77,7 +77,12 @@ On Sonoma–Tahoe the adapter uses the OS GPUCompiler's native AIR-v4 serializer
 It checks the required APIs, System paths and shared LLVM image identity rather
 than pinning compiler UUIDs. Missing APIs or incompatible inputs produce an
 explicit error; there is no fallback to the previous bitcode converter.
-Monterey and Ventura retain the direct compiler path.
+Monterey and Ventura retain the direct path for input the TGL backend can parse.
+Rejected modules are parsed and serialized to AIR-v4 by the OS-native 31001
+APIs, then checked again by the backend before compilation. This preserves
+precompiled shader input without replacing the Apple backend or importing
+frameworks from another OS. The adapter source revision is recorded in
+`payload-provenance.json`.
 
 The Metal executable in each of the six OS payloads includes the POSH ownership
 repair for [WhateverXe #47](https://github.com/b00t0x/WhateverXe/issues/47).

@@ -24,9 +24,16 @@
   "amfipass_sha256": "71f41de42e355d2a83e6f093ef34a5b24d0a9c9a9085830b2317f1b874f56250",
   "mod_leaf_sha1": "6de7fc5377deac4f5fe21194684f57f553c3592c",
   "compiler_adapter": {
-    "sha256": "11609123ce5b930aee500736f8bd504cd0280c37654f8e9f353fcc9fc876aff0",
+    "sha256": "86e952ba60f3ccabe555b6586e2445b21eaff2f76ba2a7b92054673f8cca382f",
     "modern_path": "OS-native AIR-v4 on Darwin 23\u201325; API and image checks without UUID pinning or translator fallback",
-    "legacy_path": "Direct compiler input on Darwin 21\u201322; not used on Darwin 20"
+    "legacy_path": "Direct backend-parseable compiler input on Darwin 21\u201322; rejected input is reserialized by the OS-native 31001 AIR-v4 serializer; not used on Darwin 20",
+    "source_commit": "e558ec659ee4bb014f54cd5379eb8913cfb0d64e",
+    "source_files": [
+      "tools/xe/compiler/adapter.c",
+      "tools/xe/compiler/serialized.c",
+      "tools/xe/compiler/native-air.h",
+      "tools/xe/build-compiler.py"
+    ]
   },
   "gl_driver": {
     "sha256": "b0791039b77df44784b63ba36d37c266055092acbcc3b0c29ad1f9a5e8fb6008",
