@@ -117,10 +117,23 @@ The VA bundles for Big Sur through Tahoe include the video conversion shader
 repair for [WhateverXe #60](https://github.com/b00t0x/WhateverXe/issues/60).
 The TGLVA companion checks the donor shader table and native loader contract,
 then supplies the Tiger Lake translation of the Gen11 conversion program at
-index 3. The native loader processes the other programs with their original
-inputs. The companion preserves the advertised video capabilities.
+index 3. The companion preserves the advertised video capabilities.
 `servicing_adapters` in `payload-provenance.json` records the shader and signed
 companion hashes for these payloads.
+
+The legacy low-latency AVC I/P path also supplies Gen12 translations for the
+FrameChecksum and two WeightEstimate programs at their native loader owners.
+The WeightEstimate pool request includes the aligned space for both translated
+programs. Scalar division follows Intel IGC's non-IEEE `expandFdiv` INV/MUL
+sequence. The native reservation owns the padded command range and the SPS
+view accounts for the caller's input layout. The coupled WEX adaptation
+converts the Gen9 VDEnc packets, reads status relative to the executing VCS,
+and maps active references to the Gen12 one-on-one MFX layout. Its basis is
+[Intel's Gen12 AVC implementation](https://github.com/intel/media-driver/blob/54492c0d175f298c8a2ef90955febeef30837792/media_driver/agnostic/gen12/codec/hal/codechal_vdenc_avc_g12.cpp)
+and [IGC's math lowering](https://github.com/intel/intel-graphics-compiler/blob/37bf9fcc76bf54abbad694d89b6660988d12096c/visa/VisaToG4/TranslateMath.cpp).
+`servicing_adapters.avc_vdenc` records the paired WEX and generator revisions,
+program identities, pool request and loader contract. VA regeneration retains
+the mandatory `@loader_path/P` dependency and the existing transfer companion.
 
 The VA context factory rejects its incomplete VPHAL post-processing context
 before allocation. The donor has no concrete G12 VEBOX/SFC renderer for this

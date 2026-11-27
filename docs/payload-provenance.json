@@ -105,12 +105,12 @@
     ],
     "files": {
       "Common/Library/GPUBundles/AppleIntelTGLGraphicsGLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsGLDriver": "b0791039b77df44784b63ba36d37c266055092acbcc3b0c29ad1f9a5e8fb6008",
-      "Big Sur/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "0286600c06756878cbb8cdc7465f511b850e046068eca2034acace328ff0823d",
-      "Monterey/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "1ef0641fcc71fe9c9a21c1a7065bfc5711ef0e863979a6b7ee5a14e743e479ba",
-      "Ventura/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "d6b823792571306a2ea67a3f482100ca4413c119e44d1d087c433b81fd6f34a3",
-      "Sonoma/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "344e4787e8f21fa9d49cd657d3fd2b5d0420b2555fb5befbb9ccff297b99cba6",
-      "Sequoia/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "aedd490f945109d94854018aac88eb23cf4c442237c2d648fb3d09ac344a786a",
-      "Tahoe/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "2fc53368c2950862999edd9d01cf9e903e7c293bc0a3b34f369e9660f35eaa74",
+      "Big Sur/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "c1066e4353a15a8dc9ce1f2bb2123db0f22f5b5298ef020e5461e09031f1d4e0",
+      "Monterey/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "54adb22e628adceda0c0b48798e9908b0641b14f69b985bd652739285577f943",
+      "Ventura/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "0e8f1c9e56f750c1b16dcfed3ec5e788cd93a7f28807be516d4b4b4d67099e06",
+      "Sonoma/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "d2f1d8fa71757e1e76e90044cf83276fcd76448ea758d01497894704fddbda74",
+      "Sequoia/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "4b650edd8ba12cb48897b5549aa7d120ddf1bcec2cad36b04f85e2a9a51a7bcb",
+      "Tahoe/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "075ef8064cd6358b4a7b6aa2a13d598d0072ea207ae4df0c18a72137b2af99b5",
       "Big Sur/Library/GPUBundles/XeOpenCL/libCLVMIGCPlugin.dylib": "6a4b9aaa34742ac8033b4ecce305825de01647e928464a3501c0b54455371347",
       "Monterey/Library/GPUBundles/XeOpenCL/libCLVMIGCPlugin.dylib": "2f39439620f8ef81fd5dda7277e669f72b8597bc3ad41004fbea6a569ae92d7d",
       "Ventura/Library/GPUBundles/XeOpenCL/libCLVMIGCPlugin.dylib": "912322c44c269db8a93db7a194e97215550b210f3a389f43a83765db66d72a48",
@@ -127,23 +127,31 @@
       "tahoe-mtl-descriptor.m": "a2ae2069753a31c95287d65595547af7195b0b13e12d8ec01d34879c370cfda5",
       "tahoe-mtl-descriptor.h": "177fff11114c347393d18a3ddb4b06a5522ef4f2d1cb082e36cdf3cae14966dc",
       "sequoia-mtl-archive.m": "0972f693fe62d8c4c92dc346093f9449b4ea9c0a68636dc4b2a1f9e082c9bc4e",
-      "va-vt-adapter.c": "357865b1310021de523c5840ff348014e44bcdcbc3edced865e24f8ba2dee5bf",
-      "va-vt-adapter.S": "f2dbaddc64555a2401856b9cf9688daa2573408d429d45cb396a9eea394212fe",
+      "va-vt-adapter.c": "cb600da85ccf70222d22c4668af5d8e164d1674561c2c3dbdd2a28650ce5ef4c",
+      "va-vt-adapter.S": "5a5781b08fa7fc828c411bf48b89561746711515c0b30990d11a2ec4cafa0a36",
       "va-monterey-sps.h": "b2e3ed6a00c1ab1a97984fdf9a1992d3ef7dc32c8aee7d91367cd277916b48b6",
       "descriptor-cache-placement.m": "f678f1d30223e2806cb28df7adf8aa3d287d2bc0da2dd9120047e710d6fbfd14",
       "va-vp-program.h": "246effcbfc3f73b3959ac9fd4157b60183ecaa31ec187e06a258f872760236ca",
       "translate-va-vp.py": "a1bc3e4f380d4ad29dc33c09913fb5cc3be6cb6c57ad8bc27f2165857cca6aa4",
-      "translate-va-statistics.py": "2a8796df99eb7db40d34ea06378b666401201aec6e14753b2e680794a0bec60c"
+      "translate-va-statistics.py": "326e7e9968a9ff789b9ef69ade39173a738442aaf98719cff975ba472f9e5eb7",
+      "va-vdenc-reserve.h": "d23553060c5fdcc9d9c37992d0e845d9d0cdf0bfc7a270b8f09a08e4f7d98694",
+      "translate-va-checksum.py": "cadc6a8dd11ea7a4c8d8814a0bb5c5f089d61bac8d4acedb99c4f924f2658532",
+      "translate-va-weight-estimate.py": "b70af4e50e7e315d769adbd0618a69329eb7531e1f587a17798ab8fe0a5d6eac",
+      "va_native_identity.py": "982dfd0dc23ae3ce21b1154309dde7071709e753f2daeca67d52192da407987f",
+      "va_vphal_transfer.py": "d4cd0d7b0b2fdf8acf0d16d5bdec30e31d64d78542a559032dab3574564737b7",
+      "build-va-encoder-bundle.py": "6e3959130d48b828e20559481b37d79bdb502f0602b1b7115c7af2610e9d652f",
+      "build-servicing-payloads.py": "10d74bff7dd4b73dabdcb7ae4001c3120456a2c6128f015954d8c1231192f9a2",
+      "build-os-root.py": "1eb08948bc7d558de26abb0350caa700f9e8dcd670b141626b15532a836dbcb1"
     },
     "signed_sha256": {
       "payloads/Sequoia/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/impostor.dylib": "1cc38c7941333d3f4b88316795c78ca0095addf945fa35b6ff8634ecc93a1060",
-      "payloads/Sequoia/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "c659ee13f33c045380d5302a1d1637eb78ec3026e27d84e27626ce7614a078fe",
+      "payloads/Sequoia/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "e1a36a4fb3840b18cf459ca49c4ecff1aefaf22322ec9032c31fb80808051dfe",
       "payloads/Tahoe/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/impostor.dylib": "cd415a30e111d9ad48e6dd1936d848c1e809821aa3770c93ae7c759a4454567c",
-      "payloads/Tahoe/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "b2fb735c628b574d67818b514631667ffb17c4f4e9ba494c967b247d09d7a192",
-      "payloads/Big Sur/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "b491d52e9ae72ce672c7e1cb0a1ccad59635b832cb663e94eb79fca82b8f518d",
-      "payloads/Monterey/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "86d38577c5e3b437a50482032f45359f006c79ac685cf99efe8e10abce5f2e8d",
-      "payloads/Ventura/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "52294077797ab11083e27621d96adde8eebbf471a451f2066f8e72bc46c02761",
-      "payloads/Sonoma/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "4aa0f95cf37ff34f2caf116f0d8fce9b8101039128947e572663c655a220a081",
+      "payloads/Tahoe/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "390991b3a0467c0f98992b90e2ec64b0218b551d3348fc54cc03df15aaf46500",
+      "payloads/Big Sur/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "f9e8bba8be9542e620f29e2cfef5baf2c833d3e78ab6c9dbc7e3aec854d3443e",
+      "payloads/Monterey/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "07cf5aa1bef615c82317524d1e1319e4017002df2ec4213640905dfa6bfe1338",
+      "payloads/Ventura/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "c776be465cb4365adc97c6727494d98c77c2122822447e1e680d89c749ba5747",
+      "payloads/Sonoma/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "adb3abf197f2dbb13b1d7ae3a3702a001729805e5b3e7cec8d7894e786b9146c",
       "payloads/Big Sur/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/P": "cf357cc64f41fda33a8d53a9c4a4e3c351ad711c125ba53ffd5d1fb85dedacae",
       "payloads/Monterey/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/P": "be0d85499e8461bbc8358e5a2dedae14a61f0586eb64f4cb8d473f070fc15fc6",
       "payloads/Ventura/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/P": "be0d85499e8461bbc8358e5a2dedae14a61f0586eb64f4cb8d473f070fc15fc6",
@@ -171,6 +179,40 @@
         "va-readable-span.h": "4ebd925df4f476233c981f7b5acc12022eafe04b892b006b0151ec7779b95cb6"
       },
       "contract": "Preserve codec scaler and AppleGVA fallback. Apply explicit 4:2:0 chroma siting and arithmetic bilinear/trilinear filtering to native planes and colour tables. Carry blocking VA errors through Core sync/async calls; the detached compositor must bypass unwritten RGB textures after failure. Core-listed requests outside the executable set keep a failure-only context and receipt without native GPU initialization."
+    },
+    "avc_vdenc": {
+      "generator_source_revision": "80e5f18e5ae4e106e9275379bdec83995a556882",
+      "wex_source_revision": "a64cb30b202a567755c15445794128325dd30db6",
+      "contract": "Coupled legacy AVC I/P VDEnc adaptation: native padding ownership and SPS input view, Gen12 packets/status MMIO/one-on-one reference mapping, native loader and allocation lifetimes.",
+      "checksum": {
+        "gen11_bytes": 1480,
+        "gen11_sha256": "3f201b1caba0954e4455e88aeace016859675d4a0db40501ffff632b3781117d",
+        "tgl_bytes": 1616,
+        "tgl_sha256": "841a92f5804280d36e197f2be2317aa5d43fa5e7a7b51505bce8dcc4dadeebbb"
+      },
+      "weight_estimate": [
+        {
+          "index": 0,
+          "gen11_bytes": 13880,
+          "gen11_sha256": "fec6dab7c604bcb18f6f4763657fff3c14a7b8183b7a6374ce1ce2fffb7c9a92",
+          "tgl_bytes": 15440,
+          "tgl_sha256": "00b847b4f7bc38f46a665e4694f2603b2d17d86254a7ef503e72bb5d25cfa6c6"
+        },
+        {
+          "index": 1,
+          "gen11_bytes": 17712,
+          "gen11_sha256": "1a6db6381af4a8c58146803c094ee4085502572e27b4b5b35c3bf66ce1df46cf",
+          "tgl_bytes": 22880,
+          "tgl_sha256": "03d81beb4d808ef4149e4124d0d4656a19e41abd0ebec3e1f78227f79598782e"
+        }
+      ],
+      "weight_pool_requested_bytes": 38400,
+      "instruction_reference": {
+        "media_driver_commit": "54492c0d175f298c8a2ef90955febeef30837792",
+        "igc_commit": "37bf9fcc76bf54abbad694d89b6660988d12096c",
+        "scalar_division": "Intel IGC non-IEEE expandFdiv INV followed by MUL"
+      },
+      "mandatory_transfer": "Preserve the existing LC_LOAD_DYLIB @loader_path/P and byte-identical transfer companion during VA regeneration."
     }
   },
   "startup_dependencies": {
