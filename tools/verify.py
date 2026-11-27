@@ -58,7 +58,9 @@ def main():
         result = subprocess.run(['codesign', '--verify', '--deep', '--strict', str(bundle)], capture_output=True)
         assert result.returncode == 0 or b'CSSMERR_TP_NOT_TRUSTED' in result.stderr, result.stderr
     expected = json.loads((ROOT / 'docs/payload-provenance.json').read_text())
-    surface = expected['depth_stencil_surface']['signed_sha256']
+    mps = expected['mps_vector_conversions']
+    assert mps['predecessor_sha256'] == expected['depth_stencil_surface']['signed_sha256']
+    surface = mps['signed_sha256']
     metal_files = {str(p.relative_to(ROOT)) for p in (ROOT / 'payloads').rglob('AppleIntelTGLGraphicsMTLDriver') if p.is_file()}
     assert set(surface) == metal_files
     for name, digest in surface.items():

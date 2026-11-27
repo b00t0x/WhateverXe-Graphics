@@ -99,6 +99,15 @@ preserves row pitch, tiling, auxiliary mode and resource lifetime. Exact input a
 `depth_stencil_surface` in `payload-provenance.json` records the generator source
 hashes, predecessor hashes, code ranges and final signed executable hashes.
 
+The dynamic MPS shader headers use standard four-lane vector constructors for
+uint/ushort and float/half numeric conversions, replacing AIR asm declarations
+that newer Metal frontends reject ([WhateverXe #84](https://github.com/b00t0x/WhateverXe/issues/84)).
+The change preserves all 18 source headers and their lengths, replacing only
+72 declaration lines without changing shader bodies or executable instructions.
+The private eight-lane convolution intrinsics retain their original provider.
+`mps_vector_conversions` records the generator revision, exact source ranges,
+Depth/Stencil predecessor hashes and final Mod-signed executable hashes.
+
 The VA bundles for Big Sur through Tahoe include the video conversion shader
 repair for [WhateverXe #60](https://github.com/b00t0x/WhateverXe/issues/60).
 The TGLVA companion checks the donor shader table and native loader contract,
