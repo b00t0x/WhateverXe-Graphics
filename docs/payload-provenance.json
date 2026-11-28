@@ -182,8 +182,8 @@
     },
     "avc_vdenc": {
       "generator_source_revision": "80e5f18e5ae4e106e9275379bdec83995a556882",
-      "wex_source_revision": "a64cb30b202a567755c15445794128325dd30db6",
-      "contract": "Coupled legacy AVC I/P VDEnc adaptation: native padding ownership and SPS input view, Gen12 packets/status MMIO/one-on-one reference mapping, native loader and allocation lifetimes.",
+      "wex_source_revision": "9805a66defbf4dfc58422f828c1d222217ac9f97",
+      "contract": "Coupled legacy AVC I/P VDEnc adaptation: native padding ownership and SPS input view, Media-context finalization of Gen12 packets/status MMIO/one-on-one reference mapping, native loader and allocation lifetimes.",
       "checksum": {
         "gen11_bytes": 1480,
         "gen11_sha256": "3f201b1caba0954e4455e88aeace016859675d4a0db40501ffff632b3781117d",

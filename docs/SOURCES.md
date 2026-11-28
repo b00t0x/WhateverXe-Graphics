@@ -127,8 +127,10 @@ The WeightEstimate pool request includes the aligned space for both translated
 programs. Scalar division follows Intel IGC's non-IEEE `expandFdiv` INV/MUL
 sequence. The native reservation owns the padded command range and the SPS
 view accounts for the caller's input layout. The coupled WEX adaptation
-converts the Gen9 VDEnc packets, reads status relative to the executing VCS,
-and maps active references to the Gen12 one-on-one MFX layout. Its basis is
+converts the marked Gen9 VDEnc command range at Media-context finalization,
+reads status relative to the executing VCS, and maps active references to the
+Gen12 one-on-one MFX layout. The native base finalizer retains ownership of
+command-stream completion. Its basis is
 [Intel's Gen12 AVC implementation](https://github.com/intel/media-driver/blob/54492c0d175f298c8a2ef90955febeef30837792/media_driver/agnostic/gen12/codec/hal/codechal_vdenc_avc_g12.cpp)
 and [IGC's math lowering](https://github.com/intel/intel-graphics-compiler/blob/37bf9fcc76bf54abbad694d89b6660988d12096c/visa/VisaToG4/TranslateMath.cpp).
 `servicing_adapters.avc_vdenc` records the paired WEX and generator revisions,
