@@ -9,8 +9,8 @@ for this repository.
 
 Source and its shared headers remain in
 [WhateverXe](https://github.com/b00t0x/WhateverXe). All supported macOS versions
-use one RELEASE build of AppleIntelTGLCompat 0.8.0 from WEX commit
-[`ceb7bae`](https://github.com/b00t0x/WhateverXe/tree/ceb7bae3401979ae189919e6809d0c9117167311/AppleIntelTGLCompat).
+use one RELEASE build of AppleIntelTGLCompat 0.8.1 from WEX commit
+[`5e3005d`](https://github.com/b00t0x/WhateverXe/tree/5e3005d4635503f96d5569fec99eb0a451fa3d12/AppleIntelTGLCompat).
 Build that checkout with `python3 tools/build.py --release`, then sign the
 resulting kext with the Mod chain before importing the complete bundle into
 `payloads/Common/Library/Extensions/`. The package contains no per-OS provider
@@ -236,7 +236,7 @@ project under `/Library`, removes the scaling override, rebuilds AuxKC and
 forgets the graphics receipts. It does not restore System-volume patches; use
 the original patcher's restoration procedure for those.
 
-Only the pkg and its checksum are release assets. AMFIPass and the uninstaller
+Release assets are the standard pkg, `AutoPkg-Assets.pkg` and their checksums. AMFIPass and the uninstaller
 have independent update schedules. The build does not generate an uninstaller
 or copy either utility into its output.
 
