@@ -147,7 +147,8 @@ codec scaler contexts: both use feature `0x800`, but their native producer hint 
 offset `0x14` is zero for standalone processing and nonzero for codecs. They
 preserve the codec scaler's native creation and dimension checks. The VA
 companion uses the direct client's AppleGVACore API to admit standalone
-`420v` to BGRA and `x420` to RGB10 transfers within the same dimension limits.
+`420v` to BGRA, explicit `420v`/`NV12` to packed `2vuy`, and `x420` to RGB10
+transfers within the same dimension limits.
 It completes explicit colour graphs through a plane-aware Metal pass for all
 client-supplied matrices, including standard matrices, colour tables and transfer
 curves. This avoids texture element-size mismatches when VideoToolbox wraps
@@ -156,8 +157,14 @@ luma and chroma textures. Colour-free scaling retains its VideoToolbox path.
 AppleGVA retains its original
 VA rejection and VideoToolbox retains converter selection. The donor continues to
 reject incomplete features `0x20` and `0x40`.
-The standalone pass preserves the source chroma location and calculates its
+The standalone pass preserves explicit chroma locations and calculates its
 bilinear plane and trilinear colour-table interpolation weights explicitly.
+Packed YUV graphs apply the output matrix and offsets after the RGB colour stages,
+without an extra RGB clamp between plain input and output matrices. They write
+Cb,Y0,Cr,Y1 through views matching the IOSurface's two-byte elements or four-byte
+macropixels. Chroma positions are read only when their native stage flags make
+them valid; unspecified fields retain the default sampling phase. Bare packed-YUV
+scaling remains outside this executor.
 Core format-list entries outside the pixel executor retain an owned context
 that returns a failed completion without initializing a native GPU renderer.
 Its completion result is carried through the native Core synchronous and
