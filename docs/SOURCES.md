@@ -164,6 +164,10 @@ Its completion result is carried through the native Core synchronous and
 asynchronous callers. The detached compositor checks the conversion result
 before accessing or compositing the RGB texture. Runtime adaptation uses
 symbols and instruction contracts, without a product-build or UUID allowlist.
+Thread quiescence checks only the instruction ranges being patched. An absent
+Core entry is not treated as an address-zero range when installing the consumer
+guard, so a dormant thread at RIP 0 does not incorrectly reject Core creation.
+Threads inside an actual patch range and Mach API failures still prevent patching.
 The signed VA executable hashes are recorded in `userspace_admission.files`.
 The transfer companion and its loader are recorded in `servicing_adapters`.
 
