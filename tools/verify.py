@@ -42,7 +42,7 @@ def main():
         # adapter's input contract. Never re-sign this file.
         if path.name == 'libigc-tgl.dylib':
             assert sha == APPLE_BACKEND, path
-        if path.name in {'AppleIntelTGLCompat', 'adapter.dylib', 'TGLVA', 'P'}:
+        if path.name in {'AppleIntelTGLCompat', 'adapter.dylib', 'TGLVA', 'P', 'CS'}:
             assert b'/Users/' not in data and b'/home/' not in data, path
         run(args.rcodesign, 'verify', path)
         info = run(args.rcodesign, 'print-signature-info', path).lower()
@@ -60,10 +60,17 @@ def main():
     expected = json.loads((ROOT / 'docs/payload-provenance.json').read_text())
     mps = expected['mps_vector_conversions']
     assert mps['predecessor_sha256'] == expected['depth_stencil_surface']['signed_sha256']
-    surface = mps['signed_sha256']
+    counter = expected['counter_set_lifetime']
+    assert counter['predecessor_sha256'] == mps['signed_sha256']
+    surface = counter['signed_sha256']
     metal_files = {str(p.relative_to(ROOT)) for p in (ROOT / 'payloads').rglob('AppleIntelTGLGraphicsMTLDriver') if p.is_file()}
     assert set(surface) == metal_files
     for name, digest in surface.items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
+    counter_files = {str(p.relative_to(ROOT)) for p in (ROOT / 'payloads').rglob('Contents/MacOS/CS') if p.is_file()}
+    assert set(counter['companions']) == counter_files and len(counter_files) == len(metal_files)
+    assert set(counter['companions'].values()) == {counter['helper_sha256']}
+    for name, digest in counter['companions'].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
     for name, digest in expected['servicing_adapters']['signed_sha256'].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name

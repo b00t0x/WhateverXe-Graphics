@@ -586,5 +586,41 @@
     "unsigned_changed_bytes": 4824,
     "code_unchanged": true,
     "private_eight_lane_intrinsics_unchanged": true
+  },
+  "counter_set_lifetime": {
+    "contract": "A retained counter set owns its name and counters across autorelease-pool drains; native init result and base deallocation are preserved",
+    "generator_source_revision": "644ae956",
+    "sources_sha256": {
+      "counter-set-lifetime.c": "a23fe1fcef9f3e6454d3acdef73d0d03119a184160051bf2fa22dd018d20738e",
+      "mtl_counter_lifetime.py": "295213376a1b5b92321dbab0c81949d1106c1d09b7b718cf8a0602bbeca2d8b6",
+      "build-counter-metal.py": "adcd9fa701d7eeccb7223103aec4deab4c4cfb3eabe6bfac056cfb45435f80d3"
+    },
+    "predecessor_sha256": {
+      "payloads/Big Sur/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "fc7c1084991dd706dbe94b324e40694a2ef7ca31b8c8886634fcc14c85ef6a3f",
+      "payloads/Monterey/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "90a0bba8767286d14fc382617a6a6561033d6775d72ce2ecc84425cae7308c83",
+      "payloads/Ventura/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "81cba1c0c70d8474781389d58e0e1d867cddeda20dc3adaf940cb3e68734fabd",
+      "payloads/Sonoma/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "e05c3cbfe5c5dbf41bb25e5a0e17ded69ba62ee595835d0fa51809ff47236fd6",
+      "payloads/Sequoia/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "8059139f05f5eedf4e768005ad8f7c500880165813b931b586027c41112ef11e",
+      "payloads/Tahoe/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "3bc913cf23e298b99b5823e473fef46d734f8d4f38e53582a34a0a1cee4b300f"
+    },
+    "signed_sha256": {
+      "payloads/Big Sur/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "655b376c9a8effcb9ebf8fbe623de30b0fb61ddcc439d2b174f34e0c2af5d076",
+      "payloads/Monterey/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "546423663f70629f5c3e7ae0bc9b66a873bbe29d400887230098c0f9c557b8e7",
+      "payloads/Ventura/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "0624ffe08341d1fc8392d65bd6e897e9b7d91c4a727e14dbaf30fb88a47cc8cc",
+      "payloads/Sonoma/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "8679a57639a9d073768f45bbc9c73bd03f01a6bc91ca7270a40b82f67eac400a",
+      "payloads/Sequoia/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "c636c792aa0b730e125ecd15c14328fc32520143f28419803d036e453c2ee8be",
+      "payloads/Tahoe/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "7ae02fe7b6df6e708db1d2670589a46ada45cac1b21c20d7750d9412d5c7a3c3"
+    },
+    "companions": {
+      "payloads/Big Sur/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/CS": "8742fbfd027e707c0dbb71d6f4faa0d19812a0b1866997aff2db2d02bd60edd4",
+      "payloads/Monterey/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/CS": "8742fbfd027e707c0dbb71d6f4faa0d19812a0b1866997aff2db2d02bd60edd4",
+      "payloads/Ventura/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/CS": "8742fbfd027e707c0dbb71d6f4faa0d19812a0b1866997aff2db2d02bd60edd4",
+      "payloads/Sonoma/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/CS": "8742fbfd027e707c0dbb71d6f4faa0d19812a0b1866997aff2db2d02bd60edd4",
+      "payloads/Sequoia/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/CS": "8742fbfd027e707c0dbb71d6f4faa0d19812a0b1866997aff2db2d02bd60edd4",
+      "payloads/Tahoe/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/CS": "8742fbfd027e707c0dbb71d6f4faa0d19812a0b1866997aff2db2d02bd60edd4"
+    },
+    "helper_sha256": "8742fbfd027e707c0dbb71d6f4faa0d19812a0b1866997aff2db2d02bd60edd4",
+    "native_sections_unchanged": true,
+    "existing_dependency_ordinals_unchanged": true
   }
 }

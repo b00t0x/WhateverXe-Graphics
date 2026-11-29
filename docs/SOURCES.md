@@ -227,3 +227,12 @@ the original patcher's restoration procedure for those.
 Only the pkg and its checksum are release assets. AMFIPass and the uninstaller
 have independent update schedules. The build does not generate an uninstaller
 or copy either utility into its output.
+
+The Metal `CS` companion preserves counter-set metadata across autorelease-pool
+drains. It checks the fixed TGL initializer, class/image identity and method
+contract before retaining the original name and counter array for the existing
+base deallocator. Native counter identities, sample-buffer creation and sampling
+remain in the donor. The loader attachment reclaims install-name padding and
+appends its dependency without changing sections or previous dependency ordinals.
+`counter_set_lifetime` records the source revision, predecessor chain and signed
+outputs; `tools/verify.py` checks every companion and the resulting Metal files.
