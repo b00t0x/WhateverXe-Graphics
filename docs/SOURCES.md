@@ -102,7 +102,7 @@ Stencil views use the native stencil plane's array stride, preserving its
 layout when the parent depth plane has a different stride. The correction
 preserves row pitch, tiling, auxiliary mode and resource lifetime. Exact input and instruction guards protect the donor adaptation.
 `depth_stencil_surface` in `payload-provenance.json` records the generator source
-hashes, predecessor hashes, code ranges and final signed executable hashes.
+hashes, predecessor hashes, code ranges and that stage's signed output hashes.
 
 The dynamic MPS shader headers use standard four-lane vector constructors for
 uint/ushort and float/half numeric conversions, replacing AIR asm declarations
@@ -111,7 +111,7 @@ The change preserves all 18 source headers and their lengths, replacing only
 72 declaration lines without changing shader bodies or executable instructions.
 The private eight-lane convolution intrinsics retain their original provider.
 `mps_vector_conversions` records the generator revision, exact source ranges,
-Depth/Stencil predecessor hashes and final Mod-signed executable hashes.
+Depth/Stencil predecessor hashes and that stage's Mod-signed output hashes.
 
 The VA bundles for Big Sur through Tahoe include the video conversion shader
 repair for [WhateverXe #60](https://github.com/b00t0x/WhateverXe/issues/60).
@@ -248,3 +248,13 @@ remain in the donor. The loader attachment reclaims install-name padding and
 appends its dependency without changing sections or previous dependency ordinals.
 `counter_set_lifetime` records the source revision, predecessor chain and signed
 outputs; `tools/verify.py` checks every companion and the resulting Metal files.
+
+The stencil, MPS and counter hashes describe successive historical stages, not
+three copies of the current executable. `tools/fixtures/metal_patch_history.json`
+preserves their signed Git blob identities independently of the current payload.
+The verifier checks every recorded stage against this corpus and checks current
+Metal files against the counter output.
+`python3 tools/test_metal_provenance.py --git-history` also hashes the actual
+historical Git objects; it requires those
+objects in the local clone. The default package tests need no Git history and
+reject a self-consistent chain overwritten with the final file hashes.
