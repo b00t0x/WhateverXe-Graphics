@@ -9,8 +9,8 @@ for this repository.
 
 Source and its shared headers remain in
 [WhateverXe](https://github.com/b00t0x/WhateverXe). All supported macOS versions
-use one RELEASE build of AppleIntelTGLCompat 0.8.0 from WEX commit
-[`ceb7bae`](https://github.com/b00t0x/WhateverXe/tree/ceb7bae3401979ae189919e6809d0c9117167311/AppleIntelTGLCompat).
+use one RELEASE build of AppleIntelTGLCompat 0.8.1 from WEX commit
+[`5e3005d`](https://github.com/b00t0x/WhateverXe/tree/5e3005d4635503f96d5569fec99eb0a451fa3d12/AppleIntelTGLCompat).
 Build that checkout with `python3 tools/build.py --release`, then sign the
 resulting kext with the Mod chain before importing the complete bundle into
 `payloads/Common/Library/Extensions/`. The package contains no per-OS provider
@@ -77,7 +77,12 @@ On Sonoma–Tahoe the adapter uses the OS GPUCompiler's native AIR-v4 serializer
 It checks the required APIs, System paths and shared LLVM image identity rather
 than pinning compiler UUIDs. Missing APIs or incompatible inputs produce an
 explicit error; there is no fallback to the previous bitcode converter.
-Monterey and Ventura retain the direct compiler path.
+Monterey and Ventura retain the direct path for input the TGL backend can parse.
+Rejected modules are parsed and serialized to AIR-v4 by the OS-native 31001
+APIs, then checked again by the backend before compilation. This preserves
+precompiled shader input without replacing the Apple backend or importing
+frameworks from another OS. The adapter source revision is recorded in
+`payload-provenance.json`.
 
 The Metal executable in each of the six OS payloads includes the POSH ownership
 repair for [WhateverXe #47](https://github.com/b00t0x/WhateverXe/issues/47).
@@ -87,14 +92,50 @@ the exact predecessor executable and allocation and teardown instructions before
 changing code. The Mod signature seals the updated executable with the existing
 bundle resources and the original signed companion binaries.
 
+The Metal sampler surface generator sets the Gen12 Depth Stencil Resource
+attribute from the backing texture's native allocation flags. Format views
+follow their retained backing texture, so the sampled format preserves the
+allocation's depth/stencil layout. Color allocations keep the native surface
+state. This supports reading the stencil plane through the
+[X32_Stencil8 view](https://developer.apple.com/documentation/metal/mtlpixelformat/x32_stencil8).
+Stencil views use the native stencil plane's array stride, preserving its
+layout when the parent depth plane has a different stride. The correction
+preserves row pitch, tiling, auxiliary mode and resource lifetime. Exact input and instruction guards protect the donor adaptation.
+`depth_stencil_surface` in `payload-provenance.json` records the generator source
+hashes, predecessor hashes, code ranges and that stage's signed output hashes.
+
+The dynamic MPS shader headers use standard four-lane vector constructors for
+uint/ushort and float/half numeric conversions, replacing AIR asm declarations
+that newer Metal frontends reject ([WhateverXe #84](https://github.com/b00t0x/WhateverXe/issues/84)).
+The change preserves all 18 source headers and their lengths, replacing only
+72 declaration lines without changing shader bodies or executable instructions.
+The private eight-lane convolution intrinsics retain their original provider.
+`mps_vector_conversions` records the generator revision, exact source ranges,
+Depth/Stencil predecessor hashes and that stage's Mod-signed output hashes.
+
 The VA bundles for Big Sur through Tahoe include the video conversion shader
 repair for [WhateverXe #60](https://github.com/b00t0x/WhateverXe/issues/60).
 The TGLVA companion checks the donor shader table and native loader contract,
 then supplies the Tiger Lake translation of the Gen11 conversion program at
-index 3. The native loader processes the other programs with their original
-inputs. The companion preserves the advertised video capabilities.
+index 3. The companion preserves the advertised video capabilities.
 `servicing_adapters` in `payload-provenance.json` records the shader and signed
 companion hashes for these payloads.
+
+The legacy low-latency AVC I/P path also supplies Gen12 translations for the
+FrameChecksum and two WeightEstimate programs at their native loader owners.
+The WeightEstimate pool request includes the aligned space for both translated
+programs. Scalar division follows Intel IGC's non-IEEE `expandFdiv` INV/MUL
+sequence. The native reservation owns the padded command range and the SPS
+view accounts for the caller's input layout. The coupled WEX adaptation
+converts the marked Gen9 VDEnc command range at Media-context finalization,
+reads status relative to the executing VCS, and maps active references to the
+Gen12 one-on-one MFX layout. The native base finalizer retains ownership of
+command-stream completion. Its basis is
+[Intel's Gen12 AVC implementation](https://github.com/intel/media-driver/blob/54492c0d175f298c8a2ef90955febeef30837792/media_driver/agnostic/gen12/codec/hal/codechal_vdenc_avc_g12.cpp)
+and [IGC's math lowering](https://github.com/intel/intel-graphics-compiler/blob/37bf9fcc76bf54abbad694d89b6660988d12096c/visa/VisaToG4/TranslateMath.cpp).
+`servicing_adapters.avc_vdenc` records the paired WEX and generator revisions,
+program identities, pool request and loader contract. VA regeneration retains
+the mandatory `@loader_path/P` dependency and the existing transfer companion.
 
 The VA context factory rejects its incomplete VPHAL post-processing context
 before allocation. The donor has no concrete G12 VEBOX/SFC renderer for this
@@ -106,22 +147,34 @@ codec scaler contexts: both use feature `0x800`, but their native producer hint 
 offset `0x14` is zero for standalone processing and nonzero for codecs. They
 preserve the codec scaler's native creation and dimension checks. The VA
 companion uses the direct client's AppleGVACore API to admit standalone
-`420v` to BGRA and `x420` to RGB10 transfers within the same dimension limits.
-It completes these requests through the existing Metal converter or a Metal
-pass for client-supplied matrices, colour tables and transfer curves. The
-Metal pass reads x420 directly from its native luma and chroma textures and
-also handles supplied standard matrices when VideoToolbox lacks the controls
-required for synchronous Metal-only transfer. AppleGVA retains its original
+`420v` to BGRA, explicit `420v`/`NV12` to packed `2vuy`, and `x420` to RGB10
+transfers within the same dimension limits.
+It completes explicit colour graphs through a plane-aware Metal pass for all
+client-supplied matrices, including standard matrices, colour tables and transfer
+curves. This avoids texture element-size mismatches when VideoToolbox wraps
+detached video surfaces. The pass reads 420v and x420 directly from their native
+luma and chroma textures. Colour-free scaling retains its VideoToolbox path.
+AppleGVA retains its original
 VA rejection and VideoToolbox retains converter selection. The donor continues to
 reject incomplete features `0x20` and `0x40`.
-The standalone pass preserves the source chroma location and calculates its
+The standalone pass preserves explicit chroma locations and calculates its
 bilinear plane and trilinear colour-table interpolation weights explicitly.
+Packed YUV graphs apply the output matrix and offsets after the RGB colour stages,
+without an extra RGB clamp between plain input and output matrices. They write
+Cb,Y0,Cr,Y1 through views matching the IOSurface's two-byte elements or four-byte
+macropixels. Chroma positions are read only when their native stage flags make
+them valid; unspecified fields retain the default sampling phase. Bare packed-YUV
+scaling remains outside this executor.
 Core format-list entries outside the pixel executor retain an owned context
 that returns a failed completion without initializing a native GPU renderer.
 Its completion result is carried through the native Core synchronous and
 asynchronous callers. The detached compositor checks the conversion result
 before accessing or compositing the RGB texture. Runtime adaptation uses
 symbols and instruction contracts, without a product-build or UUID allowlist.
+Thread quiescence checks only the instruction ranges being patched. An absent
+Core entry is not treated as an address-zero range when installing the consumer
+guard, so a dormant thread at RIP 0 does not incorrectly reject Core creation.
+Threads inside an actual patch range and Mach API failures still prevent patching.
 The signed VA executable hashes are recorded in `userspace_admission.files`.
 The transfer companion and its loader are recorded in `servicing_adapters`.
 
@@ -183,6 +236,25 @@ project under `/Library`, removes the scaling override, rebuilds AuxKC and
 forgets the graphics receipts. It does not restore System-volume patches; use
 the original patcher's restoration procedure for those.
 
-Only the pkg and its checksum are release assets. AMFIPass and the uninstaller
+Release assets are the standard pkg, `AutoPkg-Assets.pkg` and their checksums. AMFIPass and the uninstaller
 have independent update schedules. The build does not generate an uninstaller
 or copy either utility into its output.
+
+The Metal `CS` companion preserves counter-set metadata across autorelease-pool
+drains. It checks the fixed TGL initializer, class/image identity and method
+contract before retaining the original name and counter array for the existing
+base deallocator. Native counter identities, sample-buffer creation and sampling
+remain in the donor. The loader attachment reclaims install-name padding and
+appends its dependency without changing sections or previous dependency ordinals.
+`counter_set_lifetime` records the source revision, predecessor chain and signed
+outputs; `tools/verify.py` checks every companion and the resulting Metal files.
+
+The stencil, MPS and counter hashes describe successive historical stages, not
+three copies of the current executable. `tools/fixtures/metal_patch_history.json`
+preserves their signed Git blob identities independently of the current payload.
+The verifier checks every recorded stage against this corpus and checks current
+Metal files against the counter output.
+`python3 tools/test_metal_provenance.py --git-history` also hashes the actual
+historical Git objects; it requires those
+objects in the local clone. The default package tests need no Git history and
+reject a self-consistent chain overwritten with the final file hashes.

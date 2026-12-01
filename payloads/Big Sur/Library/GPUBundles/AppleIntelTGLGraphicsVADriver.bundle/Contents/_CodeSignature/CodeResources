@@ -15,7 +15,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			6ka/vYRNxWjenPcaqYIy8YPi+xI=
+			GHO2TTFnlQaDgl+v0VtVbfw3YKI=
 			</data>
 			<key>requirement</key>
 			<string>certificate leaf = H"6de7fc5377deac4f5fe21194684f57f553c3592c"</string>
@@ -24,7 +24,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			wMgcAONO4/8aalBBc6JL5sBiSuQ=
+			bhffvjDnF36vzNGSbEW5ge9J+a4=
 			</data>
 			<key>requirement</key>
 			<string>certificate leaf = H"6de7fc5377deac4f5fe21194684f57f553c3592c"</string>

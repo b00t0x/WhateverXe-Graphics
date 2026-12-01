@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 from kext_dependencies import check_payload_sets
 from servicing_policy import check_payloads
+from metal_provenance import check_metal_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD_LEAF = '6de7fc5377deac4f5fe21194684f57f553c3592c'
@@ -42,7 +43,7 @@ def main():
         # adapter's input contract. Never re-sign this file.
         if path.name == 'libigc-tgl.dylib':
             assert sha == APPLE_BACKEND, path
-        if path.name in {'AppleIntelTGLCompat', 'adapter.dylib', 'TGLVA', 'P'}:
+        if path.name in {'AppleIntelTGLCompat', 'adapter.dylib', 'TGLVA', 'P', 'CS'}:
             assert b'/Users/' not in data and b'/home/' not in data, path
         run(args.rcodesign, 'verify', path)
         info = run(args.rcodesign, 'print-signature-info', path).lower()
@@ -58,6 +59,16 @@ def main():
         result = subprocess.run(['codesign', '--verify', '--deep', '--strict', str(bundle)], capture_output=True)
         assert result.returncode == 0 or b'CSSMERR_TP_NOT_TRUSTED' in result.stderr, result.stderr
     expected = json.loads((ROOT / 'docs/payload-provenance.json').read_text())
+    counter = expected['counter_set_lifetime']
+    metal_files = {str(p.relative_to(ROOT)) for p in (ROOT / 'payloads').rglob('AppleIntelTGLGraphicsMTLDriver') if p.is_file()}
+    check_metal_provenance(expected, {
+        name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in metal_files
+    })
+    counter_files = {str(p.relative_to(ROOT)) for p in (ROOT / 'payloads').rglob('Contents/MacOS/CS') if p.is_file()}
+    assert set(counter['companions']) == counter_files and len(counter_files) == len(metal_files)
+    assert set(counter['companions'].values()) == {counter['helper_sha256']}
+    for name, digest in counter['companions'].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
     for name, digest in expected['servicing_adapters']['signed_sha256'].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
     # One build supplies every OS. Reject accidentally reintroduced per-OS copies.

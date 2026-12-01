@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.6
+
+Use with WhateverXe 0.8.7.
+
+### Fixed
+
+- Correct stencil sampling through texture views, including heap-backed, mipmapped and array textures.
+- Fix shader compilation failures in MPS pooling and precompiled shader input rejected by the imported compiler backend.
+- Fix Metal counter initialization crashes caused by released counter-set metadata.
+- Prevent intermittent video-conversion initialization failures.
+- Fix crashes and black output during full-screen video conversion.
+- Fix native low-latency hardware H.264 encoding on the tested Tiger Lake system on Monterey through Tahoe.
+
+Low-latency H.264 session creation on the tested Alder Lake-H system still fails on Big Sur through Tahoe. Big Sur frame drops and GPU hangs during some video workloads remain unresolved.
+
 ## 0.4.5
 
 Update [WhateverXe](https://github.com/b00t0x/WhateverXe/releases) and WhateverXe Graphics together.
