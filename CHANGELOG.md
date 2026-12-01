@@ -11,7 +11,9 @@ Use with WhateverXe 0.8.7.
 - Fix Metal counter initialization crashes caused by released counter-set metadata.
 - Prevent intermittent video-conversion initialization failures.
 - Fix crashes and black output during full-screen video conversion.
-- Fix failures in native low-latency hardware H.264 encoding on Monterey through Tahoe. Big Sur frame drops and GPU hangs during some video workloads remain unresolved.
+- Fix native low-latency hardware H.264 encoding on the tested Tiger Lake system on Monterey through Tahoe.
+
+Low-latency H.264 session creation on the tested Alder Lake-H system still fails on Big Sur through Tahoe. Big Sur frame drops and GPU hangs during some video workloads remain unresolved.
 
 ## 0.4.5
 
